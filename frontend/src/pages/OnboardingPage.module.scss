@@ -1,0 +1,256 @@
+.onboarding {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $light-bg;
+  animation: fadeIn 0.4s ease-out;
+
+  .dark & {
+    background: $dark-bg;
+  }
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-8;
+  padding: $spacing-8 $spacing-4;
+  border-bottom: 1px solid $light-border;
+
+  .dark & {
+    border-color: $dark-border;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    gap: $spacing-4;
+    padding: $spacing-4;
+  }
+}
+
+.progressStep {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  color: $gray-400;
+  font-size: $text-sm;
+
+  &.active {
+    color: $primary-700;
+
+    .progressDot {
+      background: $primary-700;
+      color: white;
+    }
+
+    .dark & {
+      color: $primary-400;
+
+      .progressDot {
+        background: $primary-500;
+      }
+    }
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+
+  span {
+    @media (max-width: $breakpoint-sm) {
+      display: none;
+    }
+  }
+}
+
+.progressDot {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-full;
+  background: $gray-200;
+  color: $gray-500;
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  @include flex-center;
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    color: $dark-text-muted;
+  }
+}
+
+.content {
+  flex: 1;
+  @include flex-center;
+  padding: $spacing-8;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-4;
+  }
+}
+
+.step {
+  max-width: 600px;
+  text-align: center;
+  animation: slideUp 0.4s ease-out;
+
+  h1 {
+    font-size: $text-3xl;
+    margin-bottom: $spacing-4;
+
+    @media (max-width: $breakpoint-md) {
+      font-size: $text-2xl;
+    }
+  }
+
+  > p {
+    font-size: $text-lg;
+    color: $gray-600;
+    margin-bottom: $spacing-8;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+}
+
+.welcomeIcon {
+  margin-bottom: $spacing-6;
+  color: $primary-500;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.form {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-4;
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option {
+  padding: $spacing-6;
+  background: $light-bg-secondary;
+  border: 2px solid $light-border;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $primary-400;
+    background: $primary-50;
+  }
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+
+    &:hover {
+      border-color: $primary-500;
+      background: rgba($primary-700, 0.2);
+    }
+  }
+
+  svg {
+    color: $primary-500;
+    margin-bottom: $spacing-4;
+  }
+
+  h3 {
+    font-size: $text-lg;
+    margin-bottom: $spacing-2;
+  }
+
+  p {
+    font-size: $text-sm;
+    color: $gray-500;
+    margin-bottom: 0;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.features {
+  list-style: none;
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto;
+
+  li {
+    display: flex;
+    gap: $spacing-4;
+    padding: $spacing-4 0;
+    border-bottom: 1px solid $light-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .dark & {
+      border-color: $dark-border;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: $spacing-1;
+    }
+
+    p {
+      font-size: $text-sm;
+      color: $gray-500;
+      margin-bottom: 0;
+
+      .dark & {
+        color: $dark-text-muted;
+      }
+    }
+  }
+}
+
+.featureIcon {
+  font-size: $text-2xl;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-6;
+  border-top: 1px solid $light-border;
+
+  .dark & {
+    border-color: $dark-border;
+  }
+}
+
+.skipButton {
+  padding: $spacing-3 $spacing-4;
+  background: none;
+  border: none;
+  color: $gray-500;
+  font-size: $text-sm;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $gray-700;
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+
+    &:hover {
+      color: $dark-text-secondary;
+    }
+  }
+}

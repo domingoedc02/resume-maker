@@ -1,0 +1,192 @@
+.resume {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: #1a1a1a;
+  max-width: 210mm;
+  min-height: 297mm;
+  padding: 24mm 20mm;
+  background: white;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 3px double #1a365d;
+
+  h1 {
+    font-size: 28pt;
+    font-weight: 400;
+    color: #1a365d;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+}
+
+.contactBar {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 8px;
+  font-size: 10pt;
+  color: #444;
+
+  span {
+    position: relative;
+
+    &:not(:last-child)::after {
+      content: '|';
+      position: absolute;
+      right: -14px;
+      color: #999;
+    }
+  }
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 9pt;
+
+  a {
+    color: #1a365d;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.section {
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 600;
+    color: #1a365d;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #1a365d;
+  }
+}
+
+.summary {
+  font-size: 10.5pt;
+  color: #333;
+  line-height: 1.7;
+  text-align: justify;
+  font-style: italic;
+}
+
+.entry {
+  margin-bottom: 18px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.entryHeader {
+  margin-bottom: 6px;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  h3 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+  }
+}
+
+.date {
+  font-size: 9pt;
+  color: #666;
+  font-style: italic;
+}
+
+.company {
+  font-size: 10pt;
+  color: #1a365d;
+  margin-top: 2px;
+}
+
+.description {
+  font-size: 10pt;
+  color: #333;
+  line-height: 1.6;
+  margin-top: 8px;
+
+  ul {
+    margin: 6px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+}
+
+.competencies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+
+  span {
+    font-size: 10pt;
+    color: #333;
+    position: relative;
+    padding-left: 12px;
+
+    &::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #1a365d;
+    }
+  }
+}
+
+.certList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.certItem {
+  font-size: 10pt;
+  color: #333;
+
+  strong {
+    color: #222;
+  }
+}
+
+.certDate {
+  color: #666;
+  font-style: italic;
+}
+
+.languageList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 10pt;
+  color: #333;
+}
+
+@media print {
+  .resume {
+    padding: 15mm;
+  }
+}

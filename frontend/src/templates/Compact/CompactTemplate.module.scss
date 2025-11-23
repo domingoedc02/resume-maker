@@ -1,0 +1,217 @@
+// Compact Template - Dense, space-efficient single page design
+.resume {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 8pt;
+  line-height: 1.4;
+  color: #333;
+  max-width: 210mm;
+  min-height: 297mm;
+  padding: 12mm 14mm;
+  background: white;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #1a365d;
+}
+
+.nameBlock {
+  h1 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #1a365d;
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+}
+
+.contactBlock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 16px;
+  font-size: 7.5pt;
+  color: #555;
+  max-width: 50%;
+}
+
+.section {
+  margin-bottom: 12px;
+
+  h2 {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #1a365d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+}
+
+.summary {
+  font-size: 8pt;
+  color: #444;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.twoColumn {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.leftCol,
+.rightCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.entryLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+
+  strong {
+    font-size: 8.5pt;
+    color: #222;
+
+    a {
+      color: #1a365d;
+      text-decoration: none;
+      font-size: 7.5pt;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.date {
+  font-size: 7pt;
+  color: #888;
+  white-space: nowrap;
+}
+
+.subLine {
+  font-size: 7.5pt;
+  color: #666;
+  margin-bottom: 3px;
+}
+
+.desc {
+  font-size: 7.5pt;
+  color: #444;
+  line-height: 1.4;
+
+  ul {
+    margin: 2px 0;
+    padding-left: 12px;
+  }
+
+  li {
+    margin-bottom: 1px;
+  }
+}
+
+.compactDesc {
+  font-size: 7.5pt;
+  color: #555;
+  margin: 2px 0 4px 0;
+  line-height: 1.4;
+}
+
+.techLine {
+  font-size: 7pt;
+  color: #888;
+  font-style: italic;
+}
+
+.skillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.skill {
+  font-size: 7.5pt;
+  padding: 2px 8px;
+  background: #f1f5f9;
+  border-radius: 3px;
+  color: #334155;
+}
+
+.compactEntry {
+  margin-bottom: 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    font-size: 8pt;
+    color: #333;
+  }
+}
+
+.field {
+  font-size: 7.5pt;
+  color: #666;
+}
+
+.smallDate {
+  font-size: 7pt;
+  color: #888;
+}
+
+.langRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lang {
+  font-size: 7.5pt;
+  color: #555;
+}
+
+.refRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ref {
+  font-size: 7.5pt;
+  color: #444;
+
+  strong {
+    color: #222;
+  }
+
+  span {
+    color: #666;
+  }
+}
+
+@media print {
+  .resume {
+    padding: 10mm 12mm;
+  }
+}

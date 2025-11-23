@@ -1,0 +1,243 @@
+@use '@/styles/variables' as *;
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: $gray-50;
+  border-right: 1px solid $gray-200;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .dark & {
+    background: $dark-bg;
+    border-color: $dark-border;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    display: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-4;
+  border-bottom: 1px solid $gray-100;
+
+  .dark & {
+    border-color: $dark-border;
+  }
+
+  h3 {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    color: $gray-500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.addButton {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: $gray-500;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+    color: $primary-600;
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+
+    &:hover {
+      background: $dark-bg-tertiary;
+      color: $primary-400;
+    }
+  }
+}
+
+.folderList {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-2;
+}
+
+.folderItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  width: 100%;
+  padding: $spacing-2 $spacing-3;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  text-align: left;
+  color: $gray-700;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+  }
+
+  &.active {
+    background: $primary-50;
+    color: $primary-700;
+
+    svg {
+      color: $primary-600;
+    }
+
+    .count {
+      background: $primary-100;
+      color: $primary-700;
+    }
+  }
+
+  .dark & {
+    color: $dark-text-secondary;
+
+    &:hover {
+      background: $dark-bg-tertiary;
+    }
+
+    &.active {
+      background: rgba($primary-600, 0.15);
+      color: $primary-400;
+
+      svg {
+        color: $primary-400;
+      }
+
+      .count {
+        background: rgba($primary-600, 0.2);
+        color: $primary-300;
+      }
+    }
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: $gray-400;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.folderName {
+  flex: 1;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  color: $gray-500;
+  background: $gray-100;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    color: $dark-text-muted;
+  }
+}
+
+.emptyState {
+  padding: $spacing-4;
+  text-align: center;
+  font-size: $text-sm;
+  color: $gray-400;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.contextOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.contextMenu {
+  position: fixed;
+  z-index: 101;
+  background: white;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  padding: $spacing-1;
+  min-width: 140px;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    width: 100%;
+    padding: $spacing-2 $spacing-3;
+    border: none;
+    background: transparent;
+    border-radius: $radius-md;
+    cursor: pointer;
+    font-size: $text-sm;
+    color: $gray-700;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $gray-100;
+    }
+
+    &.danger {
+      color: $error-600;
+
+      &:hover {
+        background: $error-50;
+      }
+    }
+
+    .dark & {
+      color: $dark-text;
+
+      &:hover {
+        background: $dark-bg-tertiary;
+      }
+
+      &.danger {
+        color: $error-400;
+
+        &:hover {
+          background: rgba($error-500, 0.1);
+        }
+      }
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+}

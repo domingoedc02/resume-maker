@@ -1,0 +1,328 @@
+// Elegant Template - Sophisticated design with refined typography
+$elegant-primary: #2d3748;
+$elegant-accent: #718096;
+$elegant-gold: #b7791f;
+$elegant-light: #f7fafc;
+
+.resume {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: 10pt;
+  line-height: 1.7;
+  color: $elegant-primary;
+  max-width: 210mm;
+  min-height: 297mm;
+  padding: 24mm 28mm;
+  background: white;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  position: relative;
+}
+
+.decorTop {
+  width: 60px;
+  height: 2px;
+  background: $elegant-gold;
+  margin: 0 auto 20px;
+}
+
+.header h1 {
+  font-size: 28pt;
+  font-weight: 600;
+  color: $elegant-primary;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 12px 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    max-width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $elegant-accent, transparent);
+  }
+}
+
+.diamond {
+  color: $elegant-gold;
+  margin: 0 16px;
+  font-size: 8pt;
+}
+
+.contact {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9pt;
+  color: $elegant-accent;
+  margin-bottom: 8px;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+
+  a {
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    color: $elegant-gold;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.section {
+  margin-bottom: 24px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 11pt;
+    font-weight: 600;
+    color: $elegant-primary;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+}
+
+.titleDecor {
+  color: $elegant-gold;
+  font-size: 10pt;
+}
+
+.summary {
+  font-size: 10pt;
+  font-style: italic;
+  text-align: center;
+  color: $elegant-accent;
+  max-width: 90%;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.entry {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf2f7;
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.entryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+
+  h3 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: $elegant-primary;
+    margin: 0;
+  }
+}
+
+.date {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: $elegant-accent;
+  font-style: italic;
+}
+
+.organization {
+  font-family: 'Inter', sans-serif;
+  font-size: 9pt;
+  color: $elegant-accent;
+  margin: 0 0 10px 0;
+}
+
+.description {
+  font-size: 9.5pt;
+  color: #4a5568;
+  line-height: 1.7;
+
+  ul {
+    margin: 6px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+}
+
+.eduDesc {
+  font-size: 9pt;
+  color: #718096;
+  margin: 8px 0 0 0;
+  font-style: italic;
+}
+
+.skillsWrap {
+  text-align: center;
+  font-size: 10pt;
+  color: $elegant-primary;
+  line-height: 2;
+}
+
+.skillSep {
+  color: $elegant-gold;
+}
+
+.projectLink {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: $elegant-gold;
+  text-decoration: none;
+  margin-left: 12px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.projectDesc {
+  font-size: 9.5pt;
+  color: #4a5568;
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.techUsed {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: $elegant-accent;
+  margin: 0;
+
+  em {
+    color: #4a5568;
+  }
+}
+
+.certList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.certItem {
+  text-align: center;
+
+  strong {
+    display: block;
+    font-size: 10pt;
+    color: $elegant-primary;
+  }
+
+  .certIssuer {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    color: $elegant-accent;
+    margin-top: 2px;
+  }
+
+  .certDate {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: #a0aec0;
+  }
+}
+
+.langList {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.langItem {
+  text-align: center;
+}
+
+.langName {
+  display: block;
+  font-size: 10pt;
+  color: $elegant-primary;
+  font-weight: 500;
+}
+
+.langProf {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: $elegant-accent;
+  text-transform: capitalize;
+}
+
+.refGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.refCard {
+  text-align: center;
+  padding: 16px;
+  background: $elegant-light;
+  border-radius: 4px;
+
+  strong {
+    display: block;
+    font-size: 10pt;
+    color: $elegant-primary;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    color: $elegant-accent;
+    margin: 0;
+  }
+
+  .refCompany {
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+
+  .refContact {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: $elegant-gold;
+  }
+}
+
+.footer {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 20px;
+}
+
+@media print {
+  .resume {
+    padding: 20mm 24mm;
+  }
+}

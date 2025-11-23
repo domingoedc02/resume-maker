@@ -1,0 +1,550 @@
+.editorSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-3;
+}
+
+.label {
+  display: block;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: $gray-700;
+  margin-bottom: $spacing-1;
+
+  .dark & {
+    color: $dark-text-secondary;
+  }
+}
+
+.input {
+  width: 100%;
+  padding: $spacing-2 $spacing-3;
+  border: 1px solid $gray-300;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  color: $gray-900;
+  background: white;
+  transition: all $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-500;
+    box-shadow: 0 0 0 3px rgba($primary-500, 0.1);
+  }
+
+  &::placeholder {
+    color: $gray-400;
+  }
+
+  &:disabled {
+    background: $gray-100;
+    cursor: not-allowed;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    border-color: $dark-border;
+    color: $dark-text;
+
+    &::placeholder {
+      color: $dark-text-muted;
+    }
+
+    &:disabled {
+      background: $dark-bg;
+    }
+  }
+}
+
+.select {
+  padding: $spacing-2 $spacing-3;
+  border: 1px solid $gray-300;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  color: $gray-900;
+  background: white;
+  cursor: pointer;
+  min-width: 140px;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-500;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    border-color: $dark-border;
+    color: $dark-text;
+  }
+}
+
+.textarea {
+  width: 100%;
+  padding: $spacing-3;
+  border: 1px solid $gray-300;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  color: $gray-900;
+  background: white;
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+  line-height: $leading-relaxed;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-500;
+    box-shadow: 0 0 0 3px rgba($primary-500, 0.1);
+  }
+
+  &::placeholder {
+    color: $gray-400;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    border-color: $dark-border;
+    color: $dark-text;
+
+    &::placeholder {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.hint {
+  font-size: $text-xs;
+  color: $gray-500;
+  margin-top: -$spacing-2;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  cursor: pointer;
+  font-size: $text-sm;
+  color: $gray-700;
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: $primary-600;
+  }
+
+  .dark & {
+    color: $dark-text-secondary;
+  }
+}
+
+.emptyState {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-6;
+  text-align: center;
+  background: $gray-50;
+  border-radius: $radius-lg;
+  border: 2px dashed $gray-200;
+  gap: $spacing-3;
+
+  p {
+    color: $gray-500;
+    font-size: $text-sm;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    border-color: $dark-border;
+
+    p {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+// Entry Cards (for Work, Education, etc.)
+.entryCard {
+  background: $gray-50;
+  border-radius: $radius-lg;
+  border: 1px solid $gray-200;
+  overflow: hidden;
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    border-color: $dark-border;
+  }
+}
+
+.entryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-3 $spacing-4;
+  cursor: pointer;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+
+    .dark & {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+.entryInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+  flex: 1;
+  min-width: 0;
+}
+
+.entryTitle {
+  font-weight: $font-medium;
+  color: $gray-900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  .dark & {
+    color: $dark-text;
+  }
+}
+
+.entrySubtitle {
+  font-size: $text-sm;
+  color: $gray-500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.entryActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+
+  button {
+    @include flex-center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    border-radius: $radius-md;
+    cursor: pointer;
+    color: $gray-400;
+    transition: all $transition-fast;
+
+    &:hover:not(:disabled) {
+      background: $gray-200;
+      color: $gray-600;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .dark & {
+      color: $dark-text-muted;
+
+      &:hover:not(:disabled) {
+        background: $dark-bg;
+        color: $dark-text-secondary;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .deleteBtn {
+    &:hover:not(:disabled) {
+      background: $error-light;
+      color: $error;
+
+      .dark & {
+        background: rgba($error, 0.2);
+        color: $error;
+      }
+    }
+  }
+}
+
+.chevron {
+  width: 20px;
+  height: 20px;
+  color: $gray-400;
+  transition: transform $transition-fast;
+
+  &.expanded {
+    transform: rotate(180deg);
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.entryContent {
+  padding: $spacing-4;
+  border-top: 1px solid $gray-200;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  animation: slideDown 0.2s ease;
+
+  .dark & {
+    border-color: $dark-border;
+  }
+}
+
+// Skills specific
+.displayTypeSelector {
+  margin-bottom: $spacing-2;
+}
+
+.radioGroup {
+  display: flex;
+  gap: $spacing-4;
+  margin-top: $spacing-2;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  cursor: pointer;
+  font-size: $text-sm;
+  color: $gray-700;
+
+  input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: $primary-600;
+  }
+
+  .dark & {
+    color: $dark-text-secondary;
+  }
+}
+
+.skillInput {
+  display: flex;
+  gap: $spacing-2;
+
+  .input {
+    flex: 1;
+  }
+}
+
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+}
+
+.skillTag {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-1 $spacing-3;
+  background: $primary-50;
+  color: $primary-700;
+  border-radius: $radius-full;
+  font-size: $text-sm;
+
+  button {
+    @include flex-center;
+    width: 16px;
+    height: 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: $primary-400;
+    padding: 0;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $primary-700;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .dark & {
+    background: rgba($primary-500, 0.2);
+    color: $primary-300;
+
+    button {
+      color: $primary-400;
+
+      &:hover {
+        color: $primary-200;
+      }
+    }
+  }
+}
+
+.skillCategories {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.skillCategory {
+  .categoryTitle {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    color: $gray-600;
+    margin-bottom: $spacing-2;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+}
+
+.skillList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.skillItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-3;
+  background: $gray-50;
+  border-radius: $radius-md;
+
+  .skillName {
+    flex: 1;
+    font-size: $text-sm;
+    color: $gray-700;
+
+    .dark & {
+      color: $dark-text;
+    }
+  }
+
+  .proficiencySelect {
+    padding: $spacing-1 $spacing-2;
+    font-size: $text-xs;
+    min-width: 110px;
+  }
+
+  .deleteBtn {
+    @include flex-center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: $gray-400;
+    padding: 0;
+    border-radius: $radius-sm;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $error-light;
+      color: $error;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .dark & {
+    background: $dark-bg;
+  }
+}
+
+// Languages specific
+.languageList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.languageItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+
+  .input {
+    flex: 1;
+  }
+
+  .select {
+    min-width: 130px;
+  }
+
+  .deleteBtn {
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: $gray-400;
+    border-radius: $radius-md;
+    transition: all $transition-fast;
+    flex-shrink: 0;
+
+    &:hover {
+      background: $error-light;
+      color: $error;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .dark & {
+      color: $dark-text-muted;
+
+      &:hover {
+        background: rgba($error, 0.2);
+        color: $error;
+      }
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

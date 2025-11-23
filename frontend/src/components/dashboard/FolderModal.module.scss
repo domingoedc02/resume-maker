@@ -1,0 +1,64 @@
+@use '@/styles/variables' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+
+  label {
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: $gray-700;
+
+    .dark & {
+      color: $dark-text;
+    }
+  }
+
+  input {
+    padding: $spacing-3;
+    border: 1px solid $gray-300;
+    border-radius: $radius-md;
+    font-size: $text-base;
+    transition: all $transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-500;
+      box-shadow: 0 0 0 3px rgba($primary-500, 0.1);
+    }
+
+    .dark & {
+      background: $dark-bg-tertiary;
+      border-color: $dark-border;
+      color: $dark-text;
+
+      &:focus {
+        border-color: $primary-400;
+        box-shadow: 0 0 0 3px rgba($primary-400, 0.1);
+      }
+    }
+  }
+}
+
+.error {
+  font-size: $text-sm;
+  color: $error-600;
+
+  .dark & {
+    color: $error-400;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-3;
+  padding-top: $spacing-2;
+}

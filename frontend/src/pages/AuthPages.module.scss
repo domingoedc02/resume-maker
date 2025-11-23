@@ -1,0 +1,235 @@
+.authPage {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-8;
+
+  h1 {
+    font-size: $text-3xl;
+    font-weight: $font-bold;
+    margin-bottom: $spacing-2;
+    color: $gray-900;
+
+    .dark & {
+      color: $dark-text;
+    }
+  }
+
+  p {
+    font-size: $text-base;
+    color: $gray-600;
+    margin-bottom: 0;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.forgotPassword {
+  text-align: right;
+  margin-top: -$spacing-2;
+
+  a {
+    font-size: $text-sm;
+    color: $primary-600;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $primary-800;
+      text-decoration: underline;
+    }
+
+    .dark & {
+      color: $primary-400;
+
+      &:hover {
+        color: $primary-300;
+      }
+    }
+  }
+}
+
+.footer {
+  text-align: center;
+  margin-top: $spacing-6;
+
+  p {
+    font-size: $text-sm;
+    color: $gray-600;
+    margin-bottom: 0;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+
+    a {
+      color: $primary-600;
+      font-weight: $font-medium;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $primary-800;
+        text-decoration: underline;
+      }
+
+      .dark & {
+        color: $primary-400;
+
+        &:hover {
+          color: $primary-300;
+        }
+      }
+    }
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  margin: $spacing-6 0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $gray-200;
+
+    .dark & {
+      background: $dark-border;
+    }
+  }
+
+  span {
+    font-size: $text-sm;
+    color: $gray-500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.nameFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-4;
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.successMessage {
+  text-align: center;
+  padding: $spacing-8;
+
+  .successIcon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto $spacing-4;
+    background: $success-light;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.3s ease-out;
+
+    svg {
+      width: 32px;
+      height: 32px;
+      color: $success;
+    }
+
+    .dark & {
+      background: rgba($success, 0.2);
+    }
+  }
+
+  h2 {
+    font-size: $text-2xl;
+    margin-bottom: $spacing-2;
+  }
+
+  p {
+    margin-bottom: $spacing-6;
+  }
+}
+
+.resendLink {
+  margin-top: $spacing-4;
+
+  button {
+    background: none;
+    border: none;
+    color: $primary-600;
+    font-size: $text-sm;
+    cursor: pointer;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $primary-800;
+      text-decoration: underline;
+    }
+
+    &:disabled {
+      color: $gray-400;
+      cursor: not-allowed;
+    }
+
+    .dark & {
+      color: $primary-400;
+
+      &:hover {
+        color: $primary-300;
+      }
+
+      &:disabled {
+        color: $dark-text-muted;
+      }
+    }
+  }
+}
+
+.backToLogin {
+  margin-top: $spacing-6;
+  text-align: center;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-2;
+    color: $gray-600;
+    font-size: $text-sm;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $gray-900;
+    }
+
+    .dark & {
+      color: $dark-text-secondary;
+
+      &:hover {
+        color: $dark-text;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

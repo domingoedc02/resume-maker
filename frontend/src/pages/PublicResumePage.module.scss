@@ -1,0 +1,197 @@
+.publicResume {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $gray-100;
+
+  .dark & {
+    background: $dark-bg;
+  }
+}
+
+// Loading state
+.loading {
+  @include flex-center;
+  flex-direction: column;
+  min-height: 100vh;
+  gap: $spacing-4;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid $gray-200;
+    border-top-color: $primary-600;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    .dark & {
+      border-color: $dark-border;
+      border-top-color: $primary-400;
+    }
+  }
+
+  p {
+    color: $gray-500;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+}
+
+// Error state
+.errorState {
+  @include flex-center;
+  flex-direction: column;
+  min-height: 100vh;
+  text-align: center;
+  padding: $spacing-8;
+  gap: $spacing-4;
+
+  h2 {
+    font-size: $text-2xl;
+    color: $gray-900;
+
+    .dark & {
+      color: $dark-text;
+    }
+  }
+
+  p {
+    color: $gray-500;
+    max-width: 400px;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.errorIcon {
+  color: $gray-300;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+// Header
+.header {
+  background: white;
+  border-bottom: 1px solid $gray-200;
+  padding: $spacing-4 $spacing-6;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-4;
+  flex-wrap: wrap;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-2;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.resumeTitle {
+  h1 {
+    font-size: $text-xl;
+    font-weight: $font-semibold;
+    color: $gray-900;
+    margin-bottom: $spacing-1;
+
+    .dark & {
+      color: $dark-text;
+    }
+  }
+}
+
+.sharedBy {
+  font-size: $text-sm;
+  color: $gray-500;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+// Main content
+.main {
+  flex: 1;
+  padding: $spacing-6;
+  overflow-y: auto;
+}
+
+.previewContainer {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.resumeWrapper {
+  background: white;
+  box-shadow: $shadow-lg;
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  // A4 aspect ratio constraints
+  width: 100%;
+  max-width: 850px;
+
+  .dark & {
+    background: white; // Keep resume white even in dark mode
+  }
+}
+
+// Footer
+.footer {
+  background: white;
+  border-top: 1px solid $gray-200;
+  padding: $spacing-4;
+  text-align: center;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+
+  p {
+    font-size: $text-sm;
+    color: $gray-500;
+    margin: 0;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+
+    strong {
+      color: $primary-600;
+      font-weight: $font-semibold;
+
+      .dark & {
+        color: $primary-400;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

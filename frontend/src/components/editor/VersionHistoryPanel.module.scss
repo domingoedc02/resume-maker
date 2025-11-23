@@ -1,0 +1,222 @@
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  height: 100vh;
+  background: white;
+  box-shadow: $shadow-xl;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.2s ease;
+
+  .dark & {
+    background: $dark-bg-secondary;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    width: 100%;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-4 $spacing-6;
+  border-bottom: 1px solid $gray-200;
+  flex-shrink: 0;
+
+  .dark & {
+    border-color: $dark-border;
+  }
+
+  h3 {
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    margin: 0;
+
+    .dark & {
+      color: $dark-text;
+    }
+  }
+}
+
+.closeButton {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: $gray-500;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-700;
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+
+    &:hover {
+      background: $dark-bg-tertiary;
+      color: $dark-text;
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-4;
+}
+
+.loading {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-12;
+  gap: $spacing-4;
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid $gray-200;
+    border-top-color: $primary-600;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    .dark & {
+      border-color: $dark-border;
+      border-top-color: $primary-400;
+    }
+  }
+
+  p {
+    color: $gray-500;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.empty {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-12;
+  text-align: center;
+  gap: $spacing-3;
+  color: $gray-400;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+
+  p {
+    font-size: $text-base;
+    font-weight: $font-medium;
+    color: $gray-600;
+    margin: 0;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+
+  span {
+    font-size: $text-sm;
+    color: $gray-500;
+
+    .dark & {
+      color: $dark-text-muted;
+    }
+  }
+}
+
+.versionList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.versionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-3 $spacing-4;
+  background: $gray-50;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+
+    &:hover {
+      background: $dark-bg;
+    }
+  }
+}
+
+.versionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.versionNumber {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  font-weight: $font-medium;
+  color: $gray-900;
+
+  .dark & {
+    color: $dark-text;
+  }
+}
+
+.latestBadge {
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  padding: 2px 6px;
+  background: $primary-100;
+  color: $primary-700;
+  border-radius: $radius-full;
+
+  .dark & {
+    background: rgba($primary-500, 0.2);
+    color: $primary-300;
+  }
+}
+
+.versionDate {
+  font-size: $text-sm;
+  color: $gray-500;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

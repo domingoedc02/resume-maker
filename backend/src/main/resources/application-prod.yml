@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    root: WARN
+    com.resumemaker: INFO
+
+springdoc:
+  swagger-ui:
+    enabled: false

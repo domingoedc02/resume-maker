@@ -1,0 +1,422 @@
+// Developer Template - Tech-focused design with terminal aesthetics
+$dev-bg: #0d1117;
+$dev-card: #161b22;
+$dev-border: #30363d;
+$dev-text: #c9d1d9;
+$dev-muted: #8b949e;
+$dev-accent: #58a6ff;
+$dev-green: #3fb950;
+$dev-purple: #a371f7;
+$dev-yellow: #d29922;
+
+.resume {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+  font-size: 9pt;
+  line-height: 1.6;
+  color: $dev-text;
+  max-width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  background: $dev-bg;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.terminal {
+  background: $dev-card;
+  border-radius: 8px;
+  border: 1px solid $dev-border;
+  overflow: hidden;
+}
+
+.terminalBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #21262d;
+  border-bottom: 1px solid $dev-border;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #484f58;
+
+  &:first-child {
+    background: #f85149;
+  }
+
+  &:nth-child(2) {
+    background: $dev-yellow;
+  }
+
+  &:nth-child(3) {
+    background: $dev-green;
+  }
+}
+
+.terminalTitle {
+  font-size: 11px;
+  color: $dev-muted;
+  margin-left: auto;
+}
+
+.terminalContent {
+  padding: 16px 20px;
+}
+
+.prompt {
+  font-size: 9pt;
+  margin-bottom: 8px;
+}
+
+.user {
+  color: $dev-green;
+}
+
+.at, .colon, .dollar {
+  color: $dev-muted;
+}
+
+.host {
+  color: $dev-purple;
+}
+
+.path {
+  color: $dev-accent;
+}
+
+.command {
+  color: $dev-text;
+}
+
+.name {
+  font-size: 24pt;
+  font-weight: 600;
+  color: white;
+  margin: 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 8pt;
+  color: $dev-muted;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 11pt;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid $dev-border;
+}
+
+.comment {
+  color: $dev-green;
+}
+
+.summary {
+  color: $dev-text;
+  font-size: 9pt;
+  line-height: 1.7;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.skillsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skillCategory {
+  .categoryName {
+    font-size: 8pt;
+    color: $dev-accent;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+}
+
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillTag {
+  padding: 4px 10px;
+  background: $dev-card;
+  border: 1px solid $dev-border;
+  border-radius: 4px;
+  font-size: 8pt;
+  color: $dev-text;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: $dev-accent;
+    color: $dev-accent;
+  }
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.projectCard {
+  padding: 14px;
+  background: $dev-card;
+  border: 1px solid $dev-border;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: $dev-accent;
+  }
+}
+
+.projectHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.folder {
+  font-size: 12pt;
+}
+
+.projectLink {
+  font-size: 8pt;
+  color: $dev-accent;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.projectDesc {
+  font-size: 8pt;
+  color: $dev-muted;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.techBadge {
+  font-size: 7pt;
+  padding: 2px 6px;
+  background: rgba($dev-accent, 0.15);
+  color: $dev-accent;
+  border-radius: 3px;
+}
+
+.entry {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed $dev-border;
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.entryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.role {
+  font-size: 10pt;
+  font-weight: 600;
+  color: white;
+}
+
+.company {
+  font-size: 9pt;
+  color: $dev-muted;
+  margin-top: 2px;
+}
+
+.date {
+  font-size: 8pt;
+  color: $dev-green;
+  white-space: nowrap;
+}
+
+.description {
+  font-size: 8.5pt;
+  color: $dev-text;
+  line-height: 1.6;
+  font-family: 'Inter', -apple-system, sans-serif;
+
+  ul {
+    margin: 4px 0;
+    padding-left: 16px;
+  }
+
+  li {
+    margin-bottom: 4px;
+
+    &::marker {
+      color: $dev-accent;
+    }
+  }
+}
+
+.certGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.certBadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: $dev-card;
+  border: 1px solid $dev-border;
+  border-radius: 6px;
+
+  .certIcon {
+    font-size: 18pt;
+  }
+
+  strong {
+    display: block;
+    font-size: 9pt;
+    color: white;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 8pt;
+    color: $dev-muted;
+  }
+}
+
+.languagesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.langBadge {
+  padding: 6px 12px;
+  background: $dev-card;
+  border: 1px solid $dev-border;
+  border-radius: 4px;
+  font-size: 9pt;
+  color: $dev-text;
+
+  .profLevel {
+    color: $dev-muted;
+    font-size: 8pt;
+  }
+}
+
+.refGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.refCard {
+  padding: 12px;
+  background: $dev-card;
+  border: 1px solid $dev-border;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    font-size: 9pt;
+    color: white;
+  }
+
+  span {
+    font-size: 8pt;
+    color: $dev-muted;
+  }
+
+  .refContact {
+    color: $dev-accent;
+  }
+}
+
+@media print {
+  .resume {
+    background: white;
+    color: #333;
+  }
+
+  .terminal {
+    background: #f6f8fa;
+    border-color: #d0d7de;
+  }
+
+  .terminalBar {
+    background: #f6f8fa;
+  }
+
+  .name {
+    color: #24292f;
+  }
+
+  .sectionTitle {
+    color: #24292f;
+    border-color: #d0d7de;
+  }
+
+  .projectCard,
+  .certBadge,
+  .langBadge,
+  .refCard,
+  .skillTag {
+    background: #f6f8fa;
+    border-color: #d0d7de;
+  }
+}

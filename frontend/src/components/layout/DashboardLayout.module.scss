@@ -1,0 +1,383 @@
+.dashboardLayout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// Mobile Header
+.mobileHeader {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  padding: 0 $spacing-4;
+  background: $light-bg;
+  border-bottom: 1px solid $light-border;
+  z-index: $z-sticky;
+  @include flex-between;
+
+  .dark & {
+    background: $dark-bg;
+    border-color: $dark-border;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    display: flex;
+  }
+}
+
+.menuButton {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  @include flex-center;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    color: $gray-600;
+  }
+
+  &:hover {
+    background: $gray-100;
+  }
+
+  .dark & {
+    svg {
+      color: $dark-text-secondary;
+    }
+
+    &:hover {
+      background: $dark-bg-tertiary;
+    }
+  }
+}
+
+.mobileLogo {
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $primary-900;
+
+  .dark & {
+    color: $primary-400;
+  }
+}
+
+// Sidebar
+.sidebarOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: $z-modal-backdrop;
+  animation: fadeIn 0.2s ease-out;
+
+  @media (max-width: $breakpoint-lg) {
+    display: block;
+  }
+}
+
+.sidebar {
+  width: 280px;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: $light-bg;
+  border-right: 1px solid $light-border;
+  transition: transform $transition-base;
+  overflow-y: auto;
+
+  .dark & {
+    background: $dark-bg;
+    border-color: $dark-border;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: $z-modal;
+    transform: translateX(-100%);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.sidebarHeader {
+  padding: $spacing-4;
+  @include flex-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  color: $primary-900;
+  font-size: $text-lg;
+  font-weight: $font-bold;
+
+  svg {
+    color: $primary-700;
+  }
+
+  .dark & {
+    color: $dark-text;
+
+    svg {
+      color: $primary-500;
+    }
+  }
+}
+
+.closeSidebar {
+  display: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  @include flex-center;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    color: $gray-500;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    display: flex;
+  }
+}
+
+// Navigation
+.nav {
+  flex: 1;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-md;
+  color: $gray-600;
+  font-weight: $font-medium;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-900;
+  }
+
+  &.active {
+    background: $primary-50;
+    color: $primary-700;
+
+    .navIcon {
+      color: $primary-600;
+    }
+  }
+
+  .dark & {
+    color: $dark-text-secondary;
+
+    &:hover {
+      background: $dark-bg-tertiary;
+      color: $dark-text;
+    }
+
+    &.active {
+      background: rgba($primary-600, 0.2);
+      color: $primary-400;
+
+      .navIcon {
+        color: $primary-400;
+      }
+    }
+  }
+}
+
+.navIcon {
+  width: 20px;
+  height: 20px;
+  color: $gray-400;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+// Sidebar Footer
+.sidebarFooter {
+  padding: $spacing-4;
+  border-top: 1px solid $light-border;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+
+  .dark & {
+    border-color: $dark-border;
+  }
+}
+
+.userSection {
+  position: relative;
+}
+
+.userButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-2;
+  background: none;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: background $transition-fast;
+  text-align: left;
+
+  &:hover {
+    background: $gray-100;
+  }
+
+  .dark &:hover {
+    background: $dark-bg-tertiary;
+  }
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  background: $primary-100;
+  color: $primary-700;
+  font-weight: $font-semibold;
+  font-size: $text-sm;
+  @include flex-center;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dark & {
+    background: $primary-800;
+    color: $primary-200;
+  }
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  display: block;
+  font-weight: $font-medium;
+  color: $gray-900;
+  @include truncate;
+
+  .dark & {
+    color: $dark-text;
+  }
+}
+
+.userEmail {
+  display: block;
+  font-size: $text-sm;
+  color: $gray-500;
+  @include truncate;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.profileMenu {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin-bottom: $spacing-2;
+  padding: $spacing-2;
+  background: $light-bg;
+  border: 1px solid $light-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  animation: slideUp 0.2s ease-out;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+
+  a,
+  button {
+    display: block;
+    width: 100%;
+    padding: $spacing-2 $spacing-3;
+    background: none;
+    border: none;
+    border-radius: $radius-sm;
+    text-align: left;
+    color: $gray-700;
+    font-size: $text-sm;
+    cursor: pointer;
+    transition: background $transition-fast;
+
+    &:hover {
+      background: $gray-100;
+    }
+
+    .dark & {
+      color: $dark-text-secondary;
+
+      &:hover {
+        background: $dark-bg-tertiary;
+      }
+    }
+  }
+}
+
+// Main Content
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: $light-bg-secondary;
+
+  .dark & {
+    background: $dark-bg-secondary;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    margin-top: 60px;
+    height: calc(100% - 60px);
+  }
+}

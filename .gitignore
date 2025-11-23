@@ -1,0 +1,60 @@
+# ResumeMaker .gitignore
+
+# Environment files (keep examples, ignore actual env files)
+.env
+.env.local
+.env.dev
+.env.prod
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# ===================
+# Backend (Java/Maven)
+# ===================
+backend/target/
+backend/*.jar
+backend/*.war
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/mvnw
+backend/mvnw.cmd
+
+# ===================
+# Frontend (Node/React)
+# ===================
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/coverage/
+frontend/.eslintcache
+
+# ===================
+# Docker
+# ===================
+docker/nginx/ssl/
+
+# ===================
+# Uploads & Generated
+# ===================
+uploads/
+generated/
+*.pdf
+*.docx

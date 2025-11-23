@@ -1,0 +1,119 @@
+@use '@/styles/variables' as *;
+
+.menu {
+  position: fixed;
+  z-index: 1000;
+  background: white;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xl;
+  min-width: 200px;
+  max-width: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+}
+
+.section {
+  padding: $spacing-1;
+  border-bottom: 1px solid $gray-100;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .dark & {
+    border-color: $dark-border;
+  }
+}
+
+.sectionTitle {
+  padding: $spacing-2 $spacing-3;
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  color: $gray-500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  width: 100%;
+  padding: $spacing-2 $spacing-3;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  font-size: $text-sm;
+  color: $gray-700;
+  text-align: left;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+  }
+
+  &.active {
+    background: $primary-50;
+    color: $primary-700;
+  }
+
+  &.danger {
+    color: $error-600;
+
+    &:hover {
+      background: $error-50;
+    }
+  }
+
+  .dark & {
+    color: $dark-text;
+
+    &:hover {
+      background: $dark-bg-tertiary;
+    }
+
+    &.active {
+      background: rgba($primary-600, 0.15);
+      color: $primary-400;
+    }
+
+    &.danger {
+      color: $error-400;
+
+      &:hover {
+        background: rgba($error-500, 0.1);
+      }
+    }
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.tagDot {
+  width: 10px;
+  height: 10px;
+  border-radius: $radius-full;
+  flex-shrink: 0;
+}
+
+.checkmark {
+  margin-left: auto;
+  color: $primary-600;
+
+  .dark & {
+    color: $primary-400;
+  }
+}

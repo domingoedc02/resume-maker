@@ -1,0 +1,194 @@
+@use '@/styles/variables' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+}
+
+.createForm {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.input {
+  padding: $spacing-3;
+  border: 1px solid $gray-300;
+  border-radius: $radius-md;
+  font-size: $text-base;
+  transition: all $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-500;
+    box-shadow: 0 0 0 3px rgba($primary-500, 0.1);
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    border-color: $dark-border;
+    color: $dark-text;
+
+    &:focus {
+      border-color: $primary-400;
+    }
+  }
+}
+
+.colorPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+}
+
+.colorOption {
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-full;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &.selected {
+    border-color: $gray-900;
+    box-shadow: 0 0 0 2px white;
+
+    .dark & {
+      border-color: white;
+      box-shadow: 0 0 0 2px $dark-bg;
+    }
+  }
+}
+
+.error {
+  font-size: $text-sm;
+  color: $error-600;
+  padding: $spacing-2 $spacing-3;
+  background: $error-50;
+  border-radius: $radius-md;
+
+  .dark & {
+    color: $error-400;
+    background: rgba($error-500, 0.1);
+  }
+}
+
+.tagsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.emptyState {
+  text-align: center;
+  color: $gray-500;
+  font-size: $text-sm;
+  padding: $spacing-6;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.tagItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-3;
+  background: $gray-50;
+  border-radius: $radius-md;
+
+  .dark & {
+    background: $dark-bg-tertiary;
+  }
+}
+
+.tagPreview {
+  flex: 1;
+}
+
+.tagChip {
+  display: inline-flex;
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: white;
+}
+
+.tagActions {
+  display: flex;
+  gap: $spacing-1;
+}
+
+.iconButton {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: $gray-500;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-200;
+    color: $gray-700;
+  }
+
+  &.danger:hover {
+    background: $error-50;
+    color: $error-600;
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+
+    &:hover {
+      background: $dark-bg;
+      color: $dark-text;
+    }
+
+    &.danger:hover {
+      background: rgba($error-500, 0.1);
+      color: $error-400;
+    }
+  }
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  width: 100%;
+
+  .input {
+    padding: $spacing-2;
+  }
+
+  .colorPicker {
+    .colorOption {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+.editActions {
+  display: flex;
+  gap: $spacing-2;
+}

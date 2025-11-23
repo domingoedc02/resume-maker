@@ -1,0 +1,29 @@
+.previewWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.paper {
+  background: white;
+  box-shadow: $shadow-xl;
+  transform-origin: top center;
+  transition: transform 0.2s ease, width 0.2s ease, min-height 0.2s ease;
+
+  // US Letter size (default)
+  &.letter {
+    width: 8.5in;
+    min-height: 11in;
+  }
+
+  // A4 size
+  &.a4 {
+    width: 210mm;
+    min-height: 297mm;
+  }
+
+  @media print {
+    box-shadow: none;
+    transform: none !important;
+  }
+}

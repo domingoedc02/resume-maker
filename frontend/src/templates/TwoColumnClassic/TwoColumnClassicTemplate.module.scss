@@ -1,0 +1,308 @@
+// Two Column Classic - Traditional sidebar layout with serif fonts
+$classic-primary: #2c3e50;
+$classic-secondary: #34495e;
+$classic-sidebar: #f8f9fa;
+$classic-border: #dee2e6;
+
+.resume {
+  font-family: 'Merriweather', 'Georgia', serif;
+  font-size: 9pt;
+  line-height: 1.6;
+  color: #333;
+  max-width: 210mm;
+  min-height: 297mm;
+  background: white;
+}
+
+.header {
+  background: $classic-primary;
+  color: white;
+  padding: 24px 28px;
+  text-align: center;
+
+  h1 {
+    font-size: 24pt;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    letter-spacing: 1px;
+  }
+}
+
+.contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+
+  span {
+    opacity: 0.9;
+  }
+}
+
+.columns {
+  display: flex;
+  min-height: calc(297mm - 90px);
+}
+
+.sidebar {
+  width: 65mm;
+  background: $classic-sidebar;
+  padding: 20px;
+  border-right: 1px solid $classic-border;
+}
+
+.sideSection {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h2 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: $classic-primary;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid $classic-primary;
+  }
+}
+
+.skillList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    padding: 4px 0;
+    border-bottom: 1px dotted $classic-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.sideEntry {
+  margin-bottom: 14px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h3 {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 2px 0;
+  }
+}
+
+.field {
+  font-size: 8pt;
+  font-style: italic;
+  color: #666;
+  margin: 0 0 2px 0;
+}
+
+.institution {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: #555;
+  margin: 0;
+}
+
+.date {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  color: #888;
+  margin: 2px 0 0 0;
+}
+
+.langList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dotted $classic-border;
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.langName {
+  color: #333;
+}
+
+.langLevel {
+  color: #888;
+  font-size: 7.5pt;
+  text-transform: capitalize;
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+}
+
+.section {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: $classic-primary;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid $classic-primary;
+  }
+}
+
+.summary {
+  font-size: 9pt;
+  color: #444;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.entry {
+  margin-bottom: 18px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.entryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+
+    a {
+      color: $classic-primary;
+      text-decoration: none;
+      font-size: 9pt;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.company {
+  font-family: 'Inter', sans-serif;
+  font-size: 9pt;
+  color: #666;
+  font-style: italic;
+  margin: 2px 0 0 0;
+}
+
+.dateRange {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: #888;
+  white-space: nowrap;
+}
+
+.description {
+  font-size: 8.5pt;
+  color: #444;
+  line-height: 1.6;
+
+  ul {
+    margin: 6px 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+}
+
+.projectDesc {
+  font-size: 8.5pt;
+  color: #555;
+  margin: 4px 0 6px 0;
+  line-height: 1.5;
+}
+
+.technologies {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: #666;
+  margin: 0;
+
+  strong {
+    color: #444;
+  }
+}
+
+.refGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.refItem {
+  strong {
+    display: block;
+    font-size: 9pt;
+    color: #333;
+    margin-bottom: 2px;
+  }
+
+  p {
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    color: #666;
+    margin: 0 0 4px 0;
+  }
+
+  span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: #888;
+  }
+}
+
+@media print {
+  .header {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sidebar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

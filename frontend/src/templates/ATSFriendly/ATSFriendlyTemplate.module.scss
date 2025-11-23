@@ -1,0 +1,150 @@
+// ATS-Friendly Template
+// Optimized for Applicant Tracking Systems with:
+// - Simple, standard fonts
+// - Clear section headers
+// - No columns, tables, or complex layouts
+// - No graphics, icons, or images
+// - Standard bullet points
+// - Consistent formatting
+
+.resume {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #000;
+  max-width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 25mm;
+  background: white;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #000;
+
+  h1 {
+    font-size: 18pt;
+    font-weight: bold;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+.contact {
+  font-size: 10pt;
+  color: #333;
+}
+
+.section {
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 1px solid #000;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  > p {
+    font-size: 10pt;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.entry {
+  margin-bottom: 16px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.entryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+
+.title {
+  font-size: 11pt;
+  font-weight: bold;
+}
+
+.date {
+  font-size: 10pt;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 10pt;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+
+.content {
+  font-size: 10pt;
+  line-height: 1.5;
+  margin: 0;
+
+  p {
+    margin: 3px 0;
+    padding-left: 15px;
+    text-indent: -15px;
+  }
+}
+
+.gpa {
+  font-size: 10pt;
+  margin-top: 4px;
+}
+
+.skillsList {
+  font-size: 10pt;
+  line-height: 1.8;
+}
+
+.technologies {
+  font-size: 9pt;
+  font-style: italic;
+  margin-top: 4px;
+  color: #333;
+}
+
+.credential {
+  font-size: 9pt;
+  color: #555;
+  margin-top: 2px;
+}
+
+.languagesList {
+  font-size: 10pt;
+  line-height: 1.8;
+}
+
+.reference {
+  font-size: 10pt;
+  margin-bottom: 8px;
+  line-height: 1.5;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    font-weight: bold;
+  }
+}
+
+@media print {
+  .resume {
+    padding: 15mm 20mm;
+  }
+}

@@ -1,0 +1,557 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: $gray-50;
+
+  .dark & {
+    background: $dark-bg;
+  }
+}
+
+.loading {
+  @include flex-center;
+  flex-direction: column;
+  height: 100%;
+  gap: $spacing-4;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid $gray-200;
+    border-top-color: $primary-600;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    .dark & {
+      border-color: $dark-border;
+      border-top-color: $primary-400;
+    }
+  }
+
+  p {
+    color: $gray-500;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-3 $spacing-4;
+  background: white;
+  border-bottom: 1px solid $gray-200;
+  gap: $spacing-4;
+  flex-shrink: 0;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  flex: 1;
+}
+
+.backButton {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: $gray-600;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-900;
+  }
+
+  .dark & {
+    color: $dark-text-secondary;
+
+    &:hover {
+      background: $dark-bg-tertiary;
+      color: $dark-text;
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.resumeName {
+  font-size: $text-lg;
+  font-weight: $font-semibold;
+  border: none;
+  background: transparent;
+  padding: $spacing-2;
+  border-radius: $radius-md;
+  color: $gray-900;
+  min-width: 200px;
+  max-width: 300px;
+
+  &:hover {
+    background: $gray-100;
+  }
+
+  &:focus {
+    outline: none;
+    background: $gray-100;
+  }
+
+  .dark & {
+    color: $dark-text;
+
+    &:hover,
+    &:focus {
+      background: $dark-bg-tertiary;
+    }
+  }
+}
+
+.headerCenter {
+  flex: 0 0 auto;
+}
+
+.templateSelect {
+  padding: $spacing-2 $spacing-4;
+  border: 1px solid $gray-300;
+  border-radius: $radius-md;
+  background: white;
+  font-size: $text-sm;
+  color: $gray-700;
+  cursor: pointer;
+  min-width: 160px;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-500;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    border-color: $dark-border;
+    color: $dark-text;
+  }
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.saveStatus {
+  font-size: $text-sm;
+  color: $gray-500;
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.historyButton {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: $gray-600;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-900;
+  }
+
+  .dark & {
+    color: $dark-text-secondary;
+
+    &:hover {
+      background: $dark-bg-tertiary;
+      color: $dark-text;
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.exportButtons {
+  display: flex;
+  gap: $spacing-2;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-1;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  @media (max-width: $breakpoint-md) {
+    display: none;
+  }
+}
+
+.mobilePreviewBtn {
+  display: none;
+
+  @media (max-width: $breakpoint-lg) {
+    display: inline-flex;
+  }
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.editorPanel {
+  width: 420px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid $gray-200;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    width: 100%;
+    border-right: none;
+
+    &.hidden {
+      display: none;
+    }
+  }
+}
+
+.sections {
+  padding: $spacing-2;
+}
+
+.sectionItem {
+  background: $gray-50;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-2;
+  overflow: hidden;
+  transition: all $transition-fast;
+
+  &.active {
+    background: white;
+    box-shadow: $shadow-md;
+  }
+
+  &.dragging {
+    box-shadow: $shadow-lg;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+
+    &.active {
+      background: $dark-bg;
+    }
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  padding: $spacing-3 $spacing-4;
+  cursor: pointer;
+  gap: $spacing-3;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.02);
+
+    .dark & {
+      background: rgba(255, 255, 255, 0.02);
+    }
+  }
+}
+
+.sectionDrag {
+  @include flex-center;
+  width: 24px;
+  height: 24px;
+  color: $gray-400;
+  cursor: grab;
+  flex-shrink: 0;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+  }
+}
+
+.sectionTitle {
+  flex: 1;
+  font-weight: $font-medium;
+  color: $gray-700;
+
+  .dark & {
+    color: $dark-text;
+  }
+}
+
+.visibilityToggle {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: $radius-md;
+  cursor: pointer;
+  color: $gray-400;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-200;
+    color: $gray-600;
+  }
+
+  .dark & {
+    color: $dark-text-muted;
+
+    &:hover {
+      background: $dark-bg;
+      color: $dark-text-secondary;
+    }
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.sectionContent {
+  padding: 0 $spacing-4 $spacing-4;
+  animation: slideDown 0.2s ease;
+}
+
+.previewPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: $gray-100;
+  overflow: hidden;
+
+  .dark & {
+    background: $dark-bg-tertiary;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: 60px;
+    z-index: 10;
+
+    &.visible {
+      display: flex;
+    }
+  }
+}
+
+.previewControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-3;
+  background: white;
+  border-bottom: 1px solid $gray-200;
+
+  .dark & {
+    background: $dark-bg-secondary;
+    border-color: $dark-border;
+  }
+}
+
+.paperSizeSelector {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+
+  label {
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: $gray-600;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+}
+
+.paperSizeButtons {
+  display: flex;
+  border: 1px solid $gray-300;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  .dark & {
+    border-color: $dark-border;
+  }
+}
+
+.paperSizeBtn {
+  padding: $spacing-2 $spacing-3;
+  background: white;
+  border: none;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: $gray-600;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:first-child {
+    border-right: 1px solid $gray-300;
+
+    .dark & {
+      border-color: $dark-border;
+    }
+  }
+
+  &:hover {
+    background: $gray-50;
+  }
+
+  &.active {
+    background: $primary-50;
+    color: $primary-700;
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+    color: $dark-text-secondary;
+
+    &:hover {
+      background: $dark-bg;
+    }
+
+    &.active {
+      background: rgba($primary-600, 0.2);
+      color: $primary-400;
+    }
+  }
+}
+
+.zoomControls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  background: $gray-100;
+  border-radius: $radius-lg;
+  padding: $spacing-1;
+
+  .dark & {
+    background: $dark-bg-tertiary;
+  }
+
+  button {
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: $radius-md;
+    cursor: pointer;
+    color: $gray-600;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: white;
+      color: $gray-900;
+    }
+
+    .dark & {
+      color: $dark-text-secondary;
+
+      &:hover {
+        background: $dark-bg;
+        color: $dark-text;
+      }
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  span {
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: $gray-600;
+    min-width: 48px;
+    text-align: center;
+
+    .dark & {
+      color: $dark-text-secondary;
+    }
+  }
+}
+
+.previewContainer {
+  flex: 1;
+  overflow: auto;
+  padding: $spacing-6;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

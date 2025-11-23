@@ -1,0 +1,67 @@
+.themeToggle {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: $radius-lg;
+  background: $gray-100;
+  cursor: pointer;
+  transition: all $transition-fast;
+  @include flex-center;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    background: $gray-200;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  .dark & {
+    background: $dark-bg-tertiary;
+
+    &:hover {
+      background: $dark-border;
+    }
+  }
+}
+
+.iconWrapper {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: all $transition-base;
+  color: $gray-600;
+
+  .dark & {
+    color: $dark-text-secondary;
+  }
+}
+
+.sunIcon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+
+  &.active {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+.moonIcon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+
+  &.active {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}

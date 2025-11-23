@@ -1,0 +1,412 @@
+// Creative Template - Bold, colorful design for creative professionals
+$creative-primary: #6366f1;
+$creative-secondary: #ec4899;
+$creative-accent: #f59e0b;
+$creative-dark: #1e1b4b;
+$creative-light: #faf5ff;
+
+.resume {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 9pt;
+  line-height: 1.6;
+  color: #333;
+  max-width: 210mm;
+  min-height: 297mm;
+  background: white;
+}
+
+.header {
+  background: linear-gradient(135deg, $creative-primary 0%, $creative-secondary 100%);
+  padding: 32px 28px 24px;
+  color: white;
+}
+
+.heroContent {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.name {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.firstName {
+  display: block;
+  font-size: 14pt;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.lastName {
+  display: block;
+  font-size: 36pt;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.tagline {
+  font-size: 10pt;
+  max-width: 500px;
+  margin: 16px auto 0;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.contactStrip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 8pt;
+  opacity: 0.9;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.content {
+  padding: 24px 28px;
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.titleText {
+  font-size: 12pt;
+  font-weight: 600;
+  color: $creative-primary;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.titleLine {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, $creative-primary, transparent);
+}
+
+.skillCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skillBubble {
+  padding: 6px 14px;
+  background: linear-gradient(135deg, rgba($creative-primary, 0.1), rgba($creative-secondary, 0.1));
+  border: 1px solid rgba($creative-primary, 0.2);
+  border-radius: 20px;
+  font-size: 8.5pt;
+  color: $creative-dark;
+  font-weight: 500;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($creative-primary, 0.2);
+  }
+}
+
+.experienceCard {
+  display: flex;
+  margin-bottom: 20px;
+  background: #fafafa;
+  border-radius: 8px;
+  overflow: hidden;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cardAccent {
+  width: 4px;
+  background: linear-gradient(180deg, $creative-primary, $creative-secondary);
+}
+
+.cardContent {
+  flex: 1;
+  padding: 16px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 4px;
+
+  h3 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: $creative-dark;
+    margin: 0;
+  }
+}
+
+.dateBadge {
+  font-size: 7.5pt;
+  padding: 3px 10px;
+  background: $creative-primary;
+  color: white;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.company {
+  font-size: 9pt;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 8.5pt;
+  color: #555;
+  line-height: 1.6;
+
+  ul {
+    margin: 4px 0;
+    padding-left: 16px;
+  }
+
+  li {
+    margin-bottom: 3px;
+  }
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.projectCard {
+  padding: 14px;
+  background: $creative-light;
+  border-radius: 8px;
+  border: 1px solid rgba($creative-primary, 0.1);
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: $creative-dark;
+    margin: 0 0 6px 0;
+
+    a {
+      color: $creative-primary;
+      text-decoration: none;
+      margin-left: 6px;
+      font-size: 9pt;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  p {
+    font-size: 8pt;
+    color: #666;
+    margin: 0 0 10px 0;
+    line-height: 1.5;
+  }
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.techPill {
+  font-size: 7pt;
+  padding: 2px 8px;
+  background: $creative-primary;
+  color: white;
+  border-radius: 10px;
+}
+
+.eduCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.eduIcon {
+  font-size: 20pt;
+  line-height: 1;
+}
+
+.eduContent {
+  h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: $creative-dark;
+    margin: 0 0 2px 0;
+  }
+
+  p {
+    font-size: 9pt;
+    color: #666;
+    margin: 0;
+  }
+}
+
+.eduDate {
+  font-size: 8pt;
+  color: #888;
+}
+
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px dashed #ddd;
+}
+
+.miniSection {
+  h2 {
+    font-size: 9pt;
+    font-weight: 600;
+    color: $creative-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+}
+
+.miniTitle {
+  font-size: 9pt;
+  font-weight: 600;
+  color: $creative-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.certList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.certItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  .certBadge {
+    width: 18px;
+    height: 18px;
+    background: $creative-accent;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 8.5pt;
+    color: #333;
+  }
+
+  span {
+    font-size: 7.5pt;
+    color: #888;
+  }
+}
+
+.langList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.langItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.langName {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #333;
+}
+
+.langLevel {
+  font-size: 7.5pt;
+  color: #888;
+  text-transform: capitalize;
+}
+
+.refGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.refCard {
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 6px;
+
+  strong {
+    display: block;
+    font-size: 9pt;
+    color: $creative-dark;
+    margin-bottom: 2px;
+  }
+
+  p {
+    font-size: 8pt;
+    color: #666;
+    margin: 0 0 4px 0;
+  }
+
+  span {
+    font-size: 7.5pt;
+    color: $creative-primary;
+  }
+}
+
+@media print {
+  .header {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skillBubble:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
