@@ -58,3 +58,9 @@ uploads/
 generated/
 *.pdf
 *.docx
+
+# ===================
+# Large Files / Installers
+# ===================
+*.exe
+DockerInstaller.exe
